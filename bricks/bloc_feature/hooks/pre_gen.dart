@@ -1,6 +1,22 @@
-import 'package:mason/mason.dart';
-import 'package:yaml/yaml.dart';
+import 'dart:io';
 
-void run(HookContext context) {
-  // TODO: add pre-generation logic.
+import 'package:mason/mason.dart';
+
+void run(HookContext context) async {
+  final progress = context.logger.progress('Installing Packages');
+
+  await Process.run(
+    'flutter',
+    ['pub', 'add', 'equatable', 'bloc', 'flutter_bloc'],
+    runInShell: true,
+  );
+
+  await Process.run(
+    'flutter',
+    ['pub', 'get'],
+    runInShell: true,
+  );
+
+  progress.complete();
+  context.logger.success('Done instaling packages!');
 }

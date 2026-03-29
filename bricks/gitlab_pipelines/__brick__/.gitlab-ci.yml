@@ -1,0 +1,20 @@
+stages:
+  - .pre
+  - Check Format
+  - Testing
+  - Setup
+  - Build
+  - Distribution
+  - Reviewer
+  - .post
+
+include:
+  - local: '.gitlab/test.yml'
+    rules:
+      - if: $CI_PIPELINE_SOURCE == 'push'
+  - local: '.gitlab/code-review.yml'
+    rules:
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  - local: '.gitlab/deploy.yml'
+    rules:
+      - if: $CI_PIPELINE_SOURCE == 'push' && ($CI_COMMIT_BRANCH == '{{prod_branch}}' || $CI_COMMIT_BRANCH == '{{beta_branch}}')
